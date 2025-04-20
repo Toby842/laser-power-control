@@ -1,0 +1,9 @@
+EESchema-DOCLIB  Version 2.0
+#
+$CMP ECE-A1CKS470B
+D Aluminium Electrolytic Capacitor, Radial Lead, Low Profile, 85?C 1000h, 5mm Height
+K
+F http://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1059.pdf
+$ENDCMP
+#
+#End Doc Library

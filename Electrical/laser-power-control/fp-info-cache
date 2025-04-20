@@ -1,4 +1,4 @@
-23349831142908978
+23356811674891774
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -63637,12 +63637,40 @@ Yellow 5381 Series LED
 2
 2
 Library
+CAPPRD250W50D630H600
+6.3*5_2020
+Capacitor Polarised
+0
+2
+2
+Library
+QFP50P900X900X160-48N
+48-pin TQFP (7 × 7 × 1.4 mm) A48 Package Outline
+Integrated Circuit
+0
+48
+48
+Library
 RPi_Pico_SMD_TH
 Through hole straight pin header, 2x20, 2.54mm pitch, double rows
 Through hole pin header THT 2x20 2.54mm double row
 0
-86
-43
+89
+46
+Library
+RPi_Pico_SMD_TH_TPs
+Through hole straight pin header, 2x20, 2.54mm pitch, double rows
+Through hole pin header THT 2x20 2.54mm double row
+0
+89
+46
+Library
+USB_Hub_Adafruit_CH334F
+
+
+0
+16
+16
 Module
 A20_OLINUXINO_LIME2
 A20 Olinuxino LIME2, 1.2GHz, 512-1024MB RAM, Micro-SD, NAND or eMMC, 1000Mbit Ethernet
