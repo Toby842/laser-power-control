@@ -74,7 +74,7 @@
 			(width 0.05)
 			(type solid)
 		)
-		(layer "Edge.Cuts")
+		(layer "F.SilkS")
 		(uuid "fcc72895-c02f-452a-b47d-f16c9995eaa0")
 	)
 	(fp_line
@@ -84,7 +84,7 @@
 			(width 0.05)
 			(type solid)
 		)
-		(layer "Edge.Cuts")
+		(layer "F.SilkS")
 		(uuid "a827e04f-3016-4d1f-b294-55731ffce3ee")
 	)
 	(fp_line
@@ -94,7 +94,7 @@
 			(width 0.05)
 			(type solid)
 		)
-		(layer "Edge.Cuts")
+		(layer "F.SilkS")
 		(uuid "05f0be24-22ba-4b14-b0ea-b981c17920aa")
 	)
 	(fp_line
@@ -104,7 +104,7 @@
 			(width 0.05)
 			(type solid)
 		)
-		(layer "Edge.Cuts")
+		(layer "F.SilkS")
 		(uuid "120b8574-5ecc-4d8e-bb70-bc082c5b38f8")
 	)
 	(fp_arc
@@ -115,18 +115,18 @@
 			(width 0.05)
 			(type solid)
 		)
-		(layer "Edge.Cuts")
+		(layer "F.SilkS")
 		(uuid "0eb6bd9d-ceaf-479b-90b3-e81704a744c1")
 	)
 	(fp_arc
 		(start -0.018051 2.521949)
-		(mid -1.814102 1.778)
+		(mid -1.814101 1.778)
 		(end -2.558051 -0.018051)
 		(stroke
 			(width 0.05)
 			(type solid)
 		)
-		(layer "Edge.Cuts")
+		(layer "F.SilkS")
 		(uuid "237347ca-e3a1-4f1d-af0b-81e47b7cf7be")
 	)
 	(fp_arc
@@ -137,18 +137,18 @@
 			(width 0.05)
 			(type solid)
 		)
-		(layer "Edge.Cuts")
+		(layer "F.SilkS")
 		(uuid "7e2963f5-4c47-485d-8992-efce00efebba")
 	)
 	(fp_arc
 		(start 17.761949 -0.018051)
-		(mid 17.018 1.778)
+		(mid 17.018001 1.778001)
 		(end 15.221949 2.521949)
 		(stroke
 			(width 0.05)
 			(type solid)
 		)
-		(layer "Edge.Cuts")
+		(layer "F.SilkS")
 		(uuid "622c990c-ebbe-49c6-822e-818873ee125c")
 	)
 	(fp_circle
