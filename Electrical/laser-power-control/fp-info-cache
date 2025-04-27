@@ -1,4 +1,4 @@
-23356811842455764
+23363794646386974
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -63637,6 +63637,20 @@ Yellow 5381 Series LED
 2
 2
 Library
+156120GS82500P
+1206 (3216 Metric)_2025
+LED
+0
+3
+3
+Library
+723097024BLF
+72309-7024BLF-3
+Connector
+0
+12
+12
+Library
 CAPPRD250W50D630H600
 6.3*5_2020
 Capacitor Polarised
@@ -63671,6 +63685,20 @@ USB_Hub_Adafruit_CH334F
 0
 16
 16
+Library
+XIAO-RP2040-DIP
+
+
+0
+28
+14
+Library
+XIAO-RP2040-SMD
+
+
+0
+34
+20
 Module
 A20_OLINUXINO_LIME2
 A20 Olinuxino LIME2, 1.2GHz, 512-1024MB RAM, Micro-SD, NAND or eMMC, 1000Mbit Ethernet
