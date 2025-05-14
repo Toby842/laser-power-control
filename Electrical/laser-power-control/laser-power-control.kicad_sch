@@ -5530,7 +5530,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "30k"
+		(property "Value" "330k"
 			(at 101.6 95.2499 0)
 			(effects
 				(font
@@ -5548,7 +5548,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
+		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
 			(at 99.06 93.98 0)
 			(effects
 				(font
@@ -5566,7 +5566,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "ERJ-P03F3002V"
+		(property "MPN" "TNPW0603330KBEEA"
 			(at 99.06 93.98 0)
 			(effects
 				(font
