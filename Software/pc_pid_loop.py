@@ -53,7 +53,7 @@ def find_controller(baudrate=115200, timeout = 1):
     for port in ports:
         try:
             ser = serial.Serial(port.device, baudrate, timeout = timeout)
-            time.slep(2) # Allow MCU to reset
+            time.sleep(2) # Allow MCU to reset
             ser.write(b"identify\n")
             resp = ser.readline().decode()('utf-8', errors = 'ignore').strip()
             if resp == "laser-power-control-module":
