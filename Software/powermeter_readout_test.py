@@ -1,22 +1,24 @@
-import ctypes
-import time
+from powermeter_class import PowerMeter
 
-# Lade die Thorlabs Power Meter DLL
-# Unter Windows könnte das z.B. heißen: Thorlabs.PowerMeter.dll
-pm = ctypes.WinDLL('Thorlabs.PowerMeter.dll')
+def main():
+    # Instanz anlegen
+    pmc = PowerMeter()
 
-# Initialisierung (je nach API anders benannt)
-handle = ctypes.c_int()
-pm.OpenUnit(ctypes.byref(handle), ctypes.c_char_p(b'PM16-122'))
+    # Interfaces listen
+    interfaces = pmc.list_interfaces()
+    print("Verfügbare Schnittstellen:", interfaces)
 
-def get_feedback():
-    """Ruft einen Einzelwert vom PM16-122 ab."""
-    power = ctypes.c_double()
-    pm.GetPowerMeasurement(handle, ctypes.byref(power))
-    return power.value
+    # Powermeter finden
+    addr = pmc.find_powermeter('PM16-122')
+    if addr is None:
+        print("Kein PM16-122 gefunden.")
+        return
 
-# Beispielaufruf
-while True:
-    p = get_feedback()
-    print(f'Leistung: {p:.3f} W')
-    time.sleep(0.1)
+    # Verbinden, Leistung messen, wieder schließen
+    pmc.connect(addr)
+    power = pmc.get_power(wavelength_nm=1550)
+    print(f"Gemessene Leistung: {power:.6f} W")
+    pmc.close()
+
+if __name__ == "__main__":
+    main()
