@@ -156,7 +156,7 @@ class LaserPowerController:
             raise Exception("Connection Error: Power meter is not connected.")
         self.pmc.connect(ser_powermeter)
         power = self.pmc.get_power(wavelength_nm=1550)
-        print(f"Gemessene Leistung: {power:.6f} W")
+        print(f"Gemessene Leistung: {power:.10f} W")
         self.pmc.close()
         
 
@@ -226,7 +226,7 @@ class LaserPowerController:
         self.pmc.connect(ser_power)
         for i in range(max_steps):
             current_power = self.pmc.get_power(wavelength_nm=wavelength_nm)
-            print(f"[{i}] Gemessene Leistung: {current_power:.6f} W, Soll: {setpoint_watt:.6f} W")
+            print(f"[{i}] Gemessene Leistung: {current_power:.10f} W, Soll: {setpoint_watt:.10f} W")
             error = setpoint_watt - current_power
 
             if abs(error) <= tolerance:

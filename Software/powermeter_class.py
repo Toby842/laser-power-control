@@ -88,7 +88,8 @@ class PowerMeter:
             raise RuntimeError("Instrument not connected")
         self.inst.write(f'SENS:WAV {wavelength_nm}')
         time.sleep(0.05)
-        self.inst.write('MEAS:POW?')
+        #self.inst.write('MEAS:POW?')
+        self.inst.write('READ?')
         return float(self.inst.read())
 
 

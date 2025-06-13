@@ -17,7 +17,7 @@ def main():
     # Verbinden, Leistung messen, wieder schließen
     pmc.connect(addr)
     power = pmc.get_power(wavelength_nm=1550)
-    print(f"Gemessene Leistung: {power:.6f} W")
+    print(f"Gemessene Leistung: {power:.10f} W")
     pmc.close()
 
 if __name__ == "__main__":
