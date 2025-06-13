@@ -33,8 +33,15 @@ class PowerMeter:
         Scan resources and return address of the power meter matching id_keyword
         :param id_keyword: substring to match in *IDN? response
         :return: VISA address or None
+        Filter VISA addresses for USB0 devices. With this approach, the operating time
+        of the function should be drastically reduced, since not all ports need to be opened.
         """
-        for addr in self.list_interfaces():
+        filtered_list = []
+        for obj in self.list_interfaces():
+            if "USB0" in obj:
+                filtered_list.append(obj)
+
+        for addr in filtered_list:
             try:
                 inst = self.rm.open_resource(
                     addr,

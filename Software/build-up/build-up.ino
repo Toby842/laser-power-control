@@ -8,10 +8,10 @@ const int pinA0 = A0;
 const int pinA1 = A1;
 
 // Befehls­codes
-constexpr uint8_t CMD_IDENTIFY  = 0x10;
-constexpr uint8_t CMD_SET_VALUE = 0x20;
+constexpr uint8_t CMD_IDENTIFY     = 0x10;
+constexpr uint8_t CMD_SET_VALUE    = 0x20;
 constexpr uint8_t CMD_READ_CURRENT = 0x30;
-constexpr uint8_t SYNC_BYTE     = 0xAA;
+constexpr uint8_t SYNC_BYTE        = 0xAA;
 
 
 uint8_t crc8(const uint8_t *data, size_t len) {
@@ -90,19 +90,31 @@ void loop() {
     return;
   }
 
-  // 5) Befehl ausführen
-  if (cmd == CMD_SET_VALUE && len == 2) {
+  if (cmd == CMD_SET_VALUE && len == 4) {
     int16_t val = (int16_t)(payload[0] | (payload[1] << 8));
+    uint16_t duration = (uint16_t)(payload[2] | (payload[3] << 8));
+
     val = constrain(val, -1000, 1000);
     uint16_t duty = abs(val);
-    if (val >= 0) {
+
+    if (val > 0) {
       analogWrite(pinA0, duty);
       analogWrite(pinA1, 0);
-    } else {
+    } else if (val < 0) {
       analogWrite(pinA0, 0);
       analogWrite(pinA1, duty);
+    } else {
+      analogWrite(pinA0, 0);
+      analogWrite(pinA1, 0);
     }
+
+    delay(duration);
+
+    // Motor nach Ablauf stoppen
+    analogWrite(pinA0, 0);
+    analogWrite(pinA1, 0);
   }
+
   else if (cmd == CMD_IDENTIFY && len == 0) {
     // Antwort-Paket: SYNC, CMD_IDENTIFY, LEN=0, CRC
     uint8_t resp[2] = { CMD_IDENTIFY, 0 };
@@ -113,44 +125,4 @@ void loop() {
     Serial.write(resp_crc);
   }
   // sonst: unbekannter Befehl → ignorieren
-
-
-
-  // We expect 3Bytes
-/*
-  if (Serial.available() >= 1) {
-    uint8_t header = Serial.read();
-    if (header == 0xAA) {
-      uint8_t low  = Serial.read();
-      uint8_t high = Serial.read();
-      int16_t  val = (int16_t)(low | (high << 8));
-      // limit -1000...+1000
-      val = constrain(val, -1000, 1000);
-
-      // PWM-Calculation
-      uint16_t duty = abs(val);  // 0…1000
-      if (val >= 0) {
-        analogWrite(pinA0, duty);
-        analogWrite(pinA1, 0);
-      } else {
-        analogWrite(pinA0, 0);
-        analogWrite(pinA1, duty);
-      }
-    }
-    if (header == 0xFF) {
-      Serial.println("laser-power-control-module");
-    }
-    // If the header is wrong, just continue to read
-  }
-
-
-  // Identify command:
-  if (Serial.peek() == '\n' || Serial.peek() == 'n') {
-    String msg = Serial.readStringUntil('\n');
-    msg.trim();
-    if (msg.equalsIgnoreCase("identify")) {
-      Serial.println("laser-power-control-module");
-    }
-  }
-*/
 }

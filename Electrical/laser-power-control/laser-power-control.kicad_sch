@@ -7,7 +7,7 @@
 	(title_block
 		(title "Laser Power Control")
 		(date "2025-04-16")
-		(rev "1")
+		(rev "2")
 		(company "Chair of Nano & Quantum Sensors")
 	)
 	(lib_symbols
@@ -2558,6 +2558,206 @@
 				)
 			)
 		)
+		(symbol "Simulation_SPICE:VDC"
+			(pin_numbers hide)
+			(pin_names
+				(offset 0.0254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "V"
+				(at 2.54 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "1"
+				(at 2.54 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec_Independent_Sources_for"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Voltage source, DC"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Pins" "1=+ 2=-"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Type" "DC"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Device" "V"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "simulation"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "VDC_0_0"
+				(polyline
+					(pts
+						(xy -1.27 0.254) (xy 1.27 0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.762 -0.254) (xy -1.27 -0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 -0.254) (xy -0.254 -0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -0.254) (xy 0.762 -0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(text "+"
+					(at 0 1.905 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(symbol "VDC_0_1"
+				(circle
+					(center 0 0)
+					(radius 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "VDC_1_1"
+				(pin passive line
+					(at 0 5.08 270)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
 		(symbol "power:GND"
 			(power)
 			(pin_numbers hide)
@@ -2656,6 +2856,12 @@
 		)
 	)
 	(junction
+		(at 171.45 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "16188e0f-dff1-4e6e-ad8e-3c1c54b5fd2f")
+	)
+	(junction
 		(at 80.01 30.48)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2680,7 +2886,7 @@
 		(uuid "424828bb-78e1-4d98-83a2-dd5a601ecea1")
 	)
 	(junction
-		(at 190.5 81.28)
+		(at 194.31 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4fea6c96-0fbb-4426-b658-f93e3f3dc004")
@@ -2690,6 +2896,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5081763d-5d09-4eed-9aa7-a71ce35b609d")
+	)
+	(junction
+		(at 157.48 80.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "59b72358-f66f-4ee8-9674-7a6d8660a257")
 	)
 	(junction
 		(at 106.68 30.48)
@@ -2728,7 +2940,7 @@
 		(uuid "93d96beb-e310-445a-a9d9-f42a058bcbaf")
 	)
 	(junction
-		(at 187.96 69.85)
+		(at 191.77 69.85)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a1664858-3f7c-4caa-8c71-3bdc619bc18f")
@@ -2758,13 +2970,19 @@
 		(uuid "d73e105c-9094-44a8-afd2-6404b1826c7f")
 	)
 	(junction
-		(at 167.64 97.79)
+		(at 171.45 97.79)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d855689b-482f-4701-ac62-af110af9321f")
 	)
 	(junction
-		(at 185.42 83.82)
+		(at 157.48 92.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d994712a-eb64-48f7-9ffc-b69bca6c84d0")
+	)
+	(junction
+		(at 189.23 83.82)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d9f7d809-913b-48cb-951c-fe8fbc0d6c75")
@@ -2782,20 +3000,50 @@
 		(uuid "e0b62a9c-8850-4a7e-9333-fd478dba4e5b")
 	)
 	(junction
-		(at 179.07 91.44)
+		(at 182.88 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "faaa94fc-93d6-4c8d-8290-c596428b01a2")
 	)
 	(wire
 		(pts
-			(xy 177.8 88.9) (xy 179.07 88.9)
+			(xy 154.94 80.01) (xy 157.48 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0347818f-293d-4429-8e39-4a3b4ab1a205")
+	)
+	(wire
+		(pts
+			(xy 181.61 88.9) (xy 182.88 88.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "03d46864-0ffa-44f3-bf18-fe4f94f6c1a5")
+	)
+	(wire
+		(pts
+			(xy 154.94 92.71) (xy 157.48 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06fceb74-d910-4fa8-abe3-289cc1d9bbff")
+	)
+	(wire
+		(pts
+			(xy 107.95 82.55) (xy 113.03 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0941ce0a-d42e-4299-97be-c0b25d77784f")
 	)
 	(wire
 		(pts
@@ -2809,7 +3057,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 78.74) (xy 185.42 83.82)
+			(xy 189.23 78.74) (xy 189.23 83.82)
 		)
 		(stroke
 			(width 0)
@@ -2829,16 +3077,6 @@
 	)
 	(wire
 		(pts
-			(xy 95.25 90.17) (xy 99.06 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "16d69305-a416-4454-b910-ba2a45f05ace")
-	)
-	(wire
-		(pts
 			(xy 91.44 43.18) (xy 91.44 48.26)
 		)
 		(stroke
@@ -2849,7 +3087,7 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 91.44) (xy 179.07 91.44)
+			(xy 181.61 91.44) (xy 182.88 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2859,7 +3097,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 83.82) (xy 194.31 83.82)
+			(xy 189.23 83.82) (xy 198.12 83.82)
 		)
 		(stroke
 			(width 0)
@@ -2906,6 +3144,16 @@
 			(type default)
 		)
 		(uuid "2e919fcc-f9e0-4bbf-b4db-566b2f397801")
+	)
+	(wire
+		(pts
+			(xy 157.48 80.01) (xy 157.48 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "303d0646-7907-4a75-bb5f-7e504d6a0736")
 	)
 	(wire
 		(pts
@@ -2959,7 +3207,17 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 88.9) (xy 179.07 91.44)
+			(xy 160.02 73.66) (xy 160.02 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4093aad9-a732-4d76-aa4a-6430f1eec315")
+	)
+	(wire
+		(pts
+			(xy 182.88 88.9) (xy 182.88 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2979,7 +3237,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 68.58) (xy 187.96 69.85)
+			(xy 191.77 68.58) (xy 191.77 69.85)
 		)
 		(stroke
 			(width 0)
@@ -2999,7 +3257,17 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 71.12) (xy 185.42 69.85)
+			(xy 171.45 73.66) (xy 171.45 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f079eed-408c-4b7f-98b2-fd31f97d2d2c")
+	)
+	(wire
+		(pts
+			(xy 189.23 71.12) (xy 189.23 69.85)
 		)
 		(stroke
 			(width 0)
@@ -3009,7 +3277,17 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 81.28) (xy 190.5 81.28)
+			(xy 160.02 92.71) (xy 160.02 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54cbc08a-8bba-4195-a0bf-a7744ad763da")
+	)
+	(wire
+		(pts
+			(xy 181.61 81.28) (xy 194.31 81.28)
 		)
 		(stroke
 			(width 0)
@@ -3019,7 +3297,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 78.74) (xy 190.5 81.28)
+			(xy 194.31 78.74) (xy 194.31 81.28)
 		)
 		(stroke
 			(width 0)
@@ -3039,7 +3317,7 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 91.44) (xy 179.07 97.79)
+			(xy 182.88 91.44) (xy 182.88 97.79)
 		)
 		(stroke
 			(width 0)
@@ -3069,7 +3347,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 97.79) (xy 179.07 97.79)
+			(xy 171.45 97.79) (xy 182.88 97.79)
 		)
 		(stroke
 			(width 0)
@@ -3099,6 +3377,16 @@
 	)
 	(wire
 		(pts
+			(xy 167.64 73.66) (xy 171.45 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67485dcc-226d-4798-8c59-6584a9d436fd")
+	)
+	(wire
+		(pts
 			(xy 153.67 50.8) (xy 154.94 50.8)
 		)
 		(stroke
@@ -3109,23 +3397,13 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 69.85) (xy 190.5 69.85)
+			(xy 191.77 69.85) (xy 194.31 69.85)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "74558abc-9235-4972-9bd9-f0e322f62a35")
-	)
-	(wire
-		(pts
-			(xy 107.95 82.55) (xy 109.22 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7587e060-de93-4a09-9ecc-1b405eff3856")
 	)
 	(wire
 		(pts
@@ -3179,7 +3457,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 69.85) (xy 190.5 71.12)
+			(xy 194.31 69.85) (xy 194.31 71.12)
 		)
 		(stroke
 			(width 0)
@@ -3199,7 +3477,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 83.82) (xy 157.48 83.82)
+			(xy 146.05 80.01) (xy 147.32 80.01)
 		)
 		(stroke
 			(width 0)
@@ -3209,7 +3487,7 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 97.79) (xy 99.06 97.79)
+			(xy 85.09 97.79) (xy 95.25 97.79)
 		)
 		(stroke
 			(width 0)
@@ -3269,6 +3547,16 @@
 	)
 	(wire
 		(pts
+			(xy 157.48 92.71) (xy 160.02 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6e162de-6394-46d4-a632-db2bf96cb8fa")
+	)
+	(wire
+		(pts
 			(xy 194.31 31.75) (xy 193.04 31.75)
 		)
 		(stroke
@@ -3279,7 +3567,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 74.93) (xy 167.64 76.2)
+			(xy 171.45 68.58) (xy 171.45 73.66)
 		)
 		(stroke
 			(width 0)
@@ -3299,7 +3587,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 81.28) (xy 194.31 81.28)
+			(xy 194.31 81.28) (xy 198.12 81.28)
 		)
 		(stroke
 			(width 0)
@@ -3369,6 +3657,16 @@
 	)
 	(wire
 		(pts
+			(xy 160.02 83.82) (xy 161.29 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ceb9476a-0761-4ed1-b459-04695eafbb59")
+	)
+	(wire
+		(pts
 			(xy 153.67 31.75) (xy 154.94 31.75)
 		)
 		(stroke
@@ -3399,7 +3697,7 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 83.82) (xy 185.42 83.82)
+			(xy 181.61 83.82) (xy 189.23 83.82)
 		)
 		(stroke
 			(width 0)
@@ -3416,16 +3714,6 @@
 			(type default)
 		)
 		(uuid "d63868f9-5cb6-420f-9d75-a634d79fb394")
-	)
-	(wire
-		(pts
-			(xy 95.25 85.09) (xy 109.22 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d7f9f4ad-fabd-47b0-94de-33ea3f5ff6c4")
 	)
 	(wire
 		(pts
@@ -3459,6 +3747,16 @@
 	)
 	(wire
 		(pts
+			(xy 160.02 88.9) (xy 161.29 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de610bac-6fa8-48af-9574-dbdf0002fc37")
+	)
+	(wire
+		(pts
 			(xy 69.85 30.48) (xy 71.12 30.48)
 		)
 		(stroke
@@ -3489,6 +3787,26 @@
 	)
 	(wire
 		(pts
+			(xy 157.48 90.17) (xy 157.48 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e18be680-5eb9-45ed-8e1f-c6a1fb3f7300")
+	)
+	(wire
+		(pts
+			(xy 95.25 85.09) (xy 113.03 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e21a0e49-4cf8-45df-963e-7dd39eef9cdc")
+	)
+	(wire
+		(pts
 			(xy 69.85 82.55) (xy 74.93 82.55)
 		)
 		(stroke
@@ -3499,7 +3817,17 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 96.52) (xy 167.64 97.79)
+			(xy 157.48 80.01) (xy 160.02 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e33ab070-1127-4b35-b486-2c9b05d0781d")
+	)
+	(wire
+		(pts
+			(xy 171.45 96.52) (xy 171.45 97.79)
 		)
 		(stroke
 			(width 0)
@@ -3559,7 +3887,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 88.9) (xy 157.48 88.9)
+			(xy 146.05 92.71) (xy 147.32 92.71)
 		)
 		(stroke
 			(width 0)
@@ -3579,7 +3907,17 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 69.85) (xy 187.96 69.85)
+			(xy 160.02 80.01) (xy 160.02 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd1e508f-55b0-4260-8499-ef673df6bb5a")
+	)
+	(wire
+		(pts
+			(xy 189.23 69.85) (xy 191.77 69.85)
 		)
 		(stroke
 			(width 0)
@@ -3633,7 +3971,7 @@
 	)
 	(global_label "SCL"
 		(shape input)
-		(at 194.31 83.82 0)
+		(at 198.12 83.82 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3643,7 +3981,7 @@
 		)
 		(uuid "2fc27f45-c180-4aca-93f5-a6d450f7036c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 200.8028 83.82 0)
+			(at 204.6128 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3655,7 +3993,7 @@
 	)
 	(global_label "Shu-"
 		(shape input)
-		(at 156.21 88.9 180)
+		(at 146.05 92.71 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3665,7 +4003,7 @@
 		)
 		(uuid "31df6bb8-f6bb-4a77-94e0-9cfdfb2c3e1a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 148.1449 88.9 0)
+			(at 137.9849 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3677,7 +4015,7 @@
 	)
 	(global_label "Shu+"
 		(shape input)
-		(at 100.33 76.2 90)
+		(at 107.95 76.2 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3687,7 +4025,7 @@
 		)
 		(uuid "44e71f95-8a31-4873-9c1d-77cb0a948b75")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 100.33 68.1349 90)
+			(at 107.95 68.1349 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3721,7 +4059,7 @@
 	)
 	(global_label "SDA"
 		(shape input)
-		(at 194.31 81.28 0)
+		(at 198.12 81.28 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3731,7 +4069,7 @@
 		)
 		(uuid "71e11634-c365-43e1-9871-701c49595953")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 200.8633 81.28 0)
+			(at 204.6733 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3743,7 +4081,7 @@
 	)
 	(global_label "Shu-"
 		(shape input)
-		(at 107.95 76.2 90)
+		(at 100.33 76.2 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3753,7 +4091,7 @@
 		)
 		(uuid "777775df-8c09-4b7e-8811-421a8951d490")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 107.95 68.1349 90)
+			(at 100.33 68.1349 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3787,7 +4125,7 @@
 	)
 	(global_label "3V3"
 		(shape input)
-		(at 187.96 68.58 90)
+		(at 191.77 68.58 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3797,7 +4135,7 @@
 		)
 		(uuid "8f0683d2-bd96-4767-976a-a88771f4ffcf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 187.96 62.0872 90)
+			(at 191.77 62.0872 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3853,7 +4191,7 @@
 	)
 	(global_label "3V3"
 		(shape input)
-		(at 167.64 74.93 90)
+		(at 171.45 68.58 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3863,7 +4201,7 @@
 		)
 		(uuid "ad7f15a0-d417-4f2e-8170-7995ab4763ce")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 167.64 68.4372 90)
+			(at 171.45 62.0872 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4095,7 +4433,7 @@
 	)
 	(global_label "Shu+"
 		(shape input)
-		(at 156.21 83.82 180)
+		(at 146.05 80.01 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4105,7 +4443,7 @@
 		)
 		(uuid "f0287b62-a7ea-4de2-b360-21a35812d79a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 148.1449 83.82 0)
+			(at 137.9849 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4188,6 +4526,42 @@
 				(hide yes)
 			)
 		)
+		(property "Height" ""
+			(at 179.07 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 179.07 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 179.07 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 179.07 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "379461dc-3a92-4059-9305-5bea0e67b30d")
 		)
@@ -4205,7 +4579,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 167.64 97.79 0)
+		(at 171.45 97.79 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4214,7 +4588,7 @@
 		(fields_autoplaced yes)
 		(uuid "0c61a077-dac8-4345-b457-f261eaf709c2")
 		(property "Reference" "#PWR04"
-			(at 167.64 104.14 0)
+			(at 171.45 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4223,7 +4597,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 167.64 102.87 0)
+			(at 171.45 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4231,7 +4605,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 167.64 97.79 0)
+			(at 171.45 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4240,7 +4614,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 97.79 0)
+			(at 171.45 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4249,7 +4623,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 167.64 97.79 0)
+			(at 171.45 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4332,6 +4706,42 @@
 			)
 		)
 		(property "Mouser Part Number" ""
+			(at 40.64 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 40.64 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 40.64 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 40.64 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
 			(at 40.64 39.37 0)
 			(effects
 				(font
@@ -4427,6 +4837,42 @@
 				(hide yes)
 			)
 		)
+		(property "Height" ""
+			(at 71.12 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 71.12 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 71.12 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 71.12 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "1ddcb800-e123-4b7e-b2a2-98e5e5a3dbc0")
 		)
@@ -4513,6 +4959,42 @@
 				(hide yes)
 			)
 		)
+		(property "Height" ""
+			(at 76.2 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 76.2 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 76.2 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 76.2 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "3d212824-9aab-41be-bd56-b09cc238b574")
 		)
@@ -4590,6 +5072,42 @@
 				(hide yes)
 			)
 		)
+		(property "Height" ""
+			(at 157.48 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 157.48 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 157.48 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 157.48 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "be0f3f64-a345-4dc5-bee0-8249d7ade1a7")
 		)
@@ -4643,7 +5161,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x02_Pin")
-		(at 114.3 85.09 180)
+		(at 118.11 85.09 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4652,7 +5170,7 @@
 		(fields_autoplaced yes)
 		(uuid "2eecb04e-d3f7-4956-a55f-b1a14975cb17")
 		(property "Reference" "J1"
-			(at 115.57 82.5499 0)
+			(at 119.38 82.5499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4661,7 +5179,7 @@
 			)
 		)
 		(property "Value" "Conn_01x02_Pin"
-			(at 115.57 85.0899 0)
+			(at 119.38 85.0899 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4670,7 +5188,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.00mm:PinHeader_1x02_P2.00mm_Vertical"
-			(at 114.3 85.09 0)
+			(at 118.11 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4679,7 +5197,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 114.3 85.09 0)
+			(at 118.11 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4688,7 +5206,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated"
-			(at 114.3 85.09 0)
+			(at 118.11 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4697,7 +5215,43 @@
 			)
 		)
 		(property "Mouser Part Number" ""
-			(at 114.3 85.09 0)
+			(at 118.11 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 118.11 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 118.11 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 118.11 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 118.11 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4722,7 +5276,7 @@
 	)
 	(symbol
 		(lib_id "Sensor_Energy:INA219AxDCN")
-		(at 167.64 86.36 0)
+		(at 171.45 86.36 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4730,7 +5284,7 @@
 		(dnp no)
 		(uuid "31547680-528b-4630-a01a-2a64805ce310")
 		(property "Reference" "U6"
-			(at 168.656 75.438 0)
+			(at 172.466 75.438 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4739,7 +5293,7 @@
 			)
 		)
 		(property "Value" "INA219BIDCNT"
-			(at 168.148 77.47 0)
+			(at 171.958 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4748,7 +5302,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-8"
-			(at 184.15 95.25 0)
+			(at 187.96 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4757,7 +5311,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/ina219.pdf"
-			(at 176.53 88.9 0)
+			(at 180.34 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4766,7 +5320,7 @@
 			)
 		)
 		(property "Description" "Zero-Drift, Bidirectional Current/Power Monitor (0-26V) With I2C Interface, SOT-23-8"
-			(at 167.64 86.36 0)
+			(at 171.45 86.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4775,7 +5329,7 @@
 			)
 		)
 		(property "MPN" "INA219BIDCNT"
-			(at 167.64 86.36 0)
+			(at 171.45 86.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4784,7 +5338,43 @@
 			)
 		)
 		(property "Mouser Part Number" ""
-			(at 167.64 86.36 0)
+			(at 171.45 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 171.45 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 171.45 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 171.45 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 171.45 86.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4830,7 +5420,7 @@
 		(at 135.89 129.54 270)
 		(unit 1)
 		(exclude_from_sim yes)
-		(in_bom yes)
+		(in_bom no)
 		(on_board no)
 		(dnp no)
 		(uuid "3436f973-cc50-4dfd-9d3f-19a27666b6e4")
@@ -4888,6 +5478,42 @@
 				(hide yes)
 			)
 		)
+		(property "Height" ""
+			(at 135.89 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 135.89 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 135.89 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 135.89 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "89f06764-683e-4d7b-8c37-64653fa37ad8")
 		)
@@ -4895,6 +5521,71 @@
 			(project "laser-power-control"
 				(path "/83c148fc-b435-4e8f-a2be-5fa4970cdd02"
 					(reference "HS1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 160.02 74.93 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "376f76a6-d920-40ae-9f69-e0ef7b399ed0")
+		(property "Reference" "#PWR06"
+			(at 160.02 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 157.734 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 160.02 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5594d478-11fb-48a0-bd80-4b277cbb6d97")
+		)
+		(instances
+			(project "laser-power-control"
+				(path "/83c148fc-b435-4e8f-a2be-5fa4970cdd02"
+					(reference "#PWR06")
 					(unit 1)
 				)
 			)
@@ -4965,6 +5656,42 @@
 			)
 		)
 		(property "Mouser Part Number" ""
+			(at 106.68 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 106.68 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 106.68 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 106.68 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
 			(at 106.68 41.91 0)
 			(effects
 				(font
@@ -5060,6 +5787,42 @@
 				(hide yes)
 			)
 		)
+		(property "Height" ""
+			(at 85.09 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 85.09 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 85.09 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 85.09 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "7"
 			(uuid "030e8505-7302-44e0-939d-8fb22b78c37d")
 		)
@@ -5098,7 +5861,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 190.5 74.93 0)
+		(at 194.31 74.93 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5106,7 +5869,7 @@
 		(dnp no)
 		(uuid "4256f546-314e-458f-8275-c2918f197b6a")
 		(property "Reference" "R5"
-			(at 192.278 73.406 0)
+			(at 196.088 73.406 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5115,7 +5878,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 192.278 75.946 0)
+			(at 196.088 75.946 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5124,7 +5887,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 188.722 74.93 90)
+			(at 192.532 74.93 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5133,7 +5896,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
-			(at 190.5 74.93 0)
+			(at 194.31 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5142,7 +5905,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 190.5 74.93 0)
+			(at 194.31 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5151,7 +5914,7 @@
 			)
 		)
 		(property "MPN" "ERJ-P03D1002V"
-			(at 190.5 74.93 0)
+			(at 194.31 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5160,7 +5923,43 @@
 			)
 		)
 		(property "Mouser Part Number" ""
-			(at 190.5 74.93 0)
+			(at 194.31 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 194.31 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 194.31 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 194.31 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 194.31 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5185,15 +5984,15 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 185.42 74.93 0)
+		(at 151.13 80.01 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "777652d7-ac49-4d82-886e-5723deba12fa")
-		(property "Reference" "R4"
-			(at 181.356 73.152 0)
+		(uuid "4ea165cc-fda6-48b3-85ca-229fc8016eba")
+		(property "Reference" "R7"
+			(at 152.908 75.946 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5201,8 +6000,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
-			(at 180.34 75.946 0)
+		(property "Value" "10"
+			(at 150.114 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5211,7 +6010,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 183.642 74.93 90)
+			(at 151.13 78.232 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5219,8 +6018,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
-			(at 185.42 74.93 0)
+		(property "Datasheet" "https://www.mouser.de/datasheet/2/385/SEI_RNCE-3567365.pdf"
+			(at 151.13 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5229,7 +6028,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 185.42 74.93 0)
+			(at 151.13 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5237,8 +6036,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "ERJ-P03D1002V"
-			(at 185.42 74.93 0)
+		(property "MPN" "RNCE0603BTE10R0"
+			(at 151.13 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5247,7 +6046,288 @@
 			)
 		)
 		(property "Mouser Part Number" ""
-			(at 185.42 74.93 0)
+			(at 151.13 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 151.13 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 151.13 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 151.13 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 151.13 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "14ef3aba-df56-4419-8b2b-bc1123474960")
+		)
+		(pin "1"
+			(uuid "c67516b5-619b-4dd8-95ad-bc7f1d0bf8d1")
+		)
+		(instances
+			(project "laser-power-control"
+				(path "/83c148fc-b435-4e8f-a2be-5fa4970cdd02"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 163.83 73.66 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6f22983b-2a7d-4c17-ad20-51777e328ae0")
+		(property "Reference" "C7"
+			(at 163.83 66.04 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0.1µ"
+			(at 163.83 68.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 160.02 74.6252 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.at/datasheet/2/281/1/GCM188R71C104KA37_01A-3144197.pdf"
+			(at 163.83 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 163.83 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GCM188R71C104KA37J"
+			(at 163.83 73.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Part Number" ""
+			(at 163.83 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 163.83 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 163.83 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 163.83 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 163.83 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "a22eb613-44ef-480f-b27c-4d77ae2a727c")
+		)
+		(pin "1"
+			(uuid "8da3eda9-8b6c-4872-b1d5-2d0360b810ee")
+		)
+		(instances
+			(project "laser-power-control"
+				(path "/83c148fc-b435-4e8f-a2be-5fa4970cdd02"
+					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 189.23 74.93 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "777652d7-ac49-4d82-886e-5723deba12fa")
+		(property "Reference" "R4"
+			(at 185.166 73.152 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 184.15 75.946 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 187.452 74.93 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
+			(at 189.23 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 189.23 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "ERJ-P03D1002V"
+			(at 189.23 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Part Number" ""
+			(at 189.23 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 189.23 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 189.23 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 189.23 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 189.23 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5335,6 +6415,42 @@
 			)
 		)
 		(property "Mouser Part Number" ""
+			(at 106.68 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 106.68 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 106.68 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 106.68 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
 			(at 106.68 34.29 0)
 			(effects
 				(font
@@ -5443,7 +6559,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5"
+		(property "Value" "0.1"
 			(at 104.14 78.74 90)
 			(effects
 				(font
@@ -5451,7 +6567,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 104.14 84.328 90)
 			(effects
 				(font
@@ -5460,7 +6576,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/560050332013.pdf"
+		(property "Datasheet" "https://www.vishay.com/docs/20018/rcwl.pdf"
 			(at 104.14 82.55 0)
 			(effects
 				(font
@@ -5478,7 +6594,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "560050332013"
+		(property "MPN" "RCWL0603R100JQEA"
 			(at 104.14 82.55 0)
 			(effects
 				(font
@@ -5488,6 +6604,42 @@
 			)
 		)
 		(property "Mouser Part Number" ""
+			(at 104.14 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 104.14 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 104.14 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 104.14 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
 			(at 104.14 82.55 0)
 			(effects
 				(font
@@ -5513,7 +6665,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 99.06 93.98 0)
+		(at 95.25 93.98 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5522,7 +6674,7 @@
 		(fields_autoplaced yes)
 		(uuid "846cbba0-ac6a-4cc9-8733-5bd36b57f425")
 		(property "Reference" "R1"
-			(at 101.6 92.7099 0)
+			(at 97.79 92.7099 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5531,7 +6683,7 @@
 			)
 		)
 		(property "Value" "330k"
-			(at 101.6 95.2499 0)
+			(at 97.79 95.2499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5540,7 +6692,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 97.282 93.98 90)
+			(at 93.472 93.98 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5549,7 +6701,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
-			(at 99.06 93.98 0)
+			(at 95.25 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5558,7 +6710,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 99.06 93.98 0)
+			(at 95.25 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5567,7 +6719,7 @@
 			)
 		)
 		(property "MPN" "TNPW0603330KBEEA"
-			(at 99.06 93.98 0)
+			(at 95.25 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5576,7 +6728,43 @@
 			)
 		)
 		(property "Mouser Part Number" ""
-			(at 99.06 93.98 0)
+			(at 95.25 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 95.25 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 95.25 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 95.25 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 95.25 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5594,6 +6782,227 @@
 			(project "laser-power-control"
 				(path "/83c148fc-b435-4e8f-a2be-5fa4970cdd02"
 					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Simulation_SPICE:VDC")
+		(at 90.17 129.54 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9cc75590-04c5-4483-9b13-fc8d520e5ec8")
+		(property "Reference" "Netzteil"
+			(at 93.98 128.1401 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "12V"
+			(at 93.98 130.6801 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 90.17 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.amazon.de/gp/product/B0DPHKBFFZ/ref=ewc_pr_img_1?smid=A12V2LA2SFH35R&psc=1"
+			(at 90.17 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Voltage source, DC"
+			(at 90.17 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=+ 2=-"
+			(at 90.17 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Type" "DC"
+			(at 90.17 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Device" "V"
+			(at 90.17 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bf277447-6c37-481f-9036-6051bbfd73a4")
+		)
+		(pin "2"
+			(uuid "cbf8a312-b13b-4aa9-8947-767f02bcf070")
+		)
+		(instances
+			(project "laser-power-control"
+				(path "/83c148fc-b435-4e8f-a2be-5fa4970cdd02"
+					(reference "Netzteil")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 157.48 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a007e6bd-ae92-4077-a63d-14edbeeb265c")
+		(property "Reference" "C5"
+			(at 151.892 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1µ"
+			(at 151.892 87.122 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 158.4452 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.de/datasheet/2/281/1/GRT188R61C105KE13_01A-3158172.pdf"
+			(at 157.48 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 157.48 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRT188R61C105KE13D"
+			(at 157.48 86.36 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Part Number" ""
+			(at 157.48 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 157.48 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 157.48 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 157.48 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 157.48 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "75be14f5-c874-49c4-8ecc-6f1de124d748")
+		)
+		(pin "1"
+			(uuid "908f3bed-e9d6-4856-8f81-07c94efd0360")
+		)
+		(instances
+			(project "laser-power-control"
+				(path "/83c148fc-b435-4e8f-a2be-5fa4970cdd02"
+					(reference "C5")
 					(unit 1)
 				)
 			)
@@ -5669,6 +7078,42 @@
 				(hide yes)
 			)
 		)
+		(property "Height" ""
+			(at 76.2 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 76.2 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 76.2 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 76.2 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "8286e2f8-aacf-4933-801e-8e3fc8c573e2")
 		)
@@ -5686,16 +7131,16 @@
 	)
 	(symbol
 		(lib_id "Motor:Motor_DC")
-		(at 93.98 128.27 0)
+		(at 109.22 128.27 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b9aab4cd-623b-4a1d-ab04-80c82ee47a23")
 		(property "Reference" "M1"
-			(at 99.06 129.5399 0)
+			(at 114.3 129.5399 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5704,7 +7149,7 @@
 			)
 		)
 		(property "Value" "Motor_DC"
-			(at 99.06 132.0799 0)
+			(at 114.3 132.0799 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5713,7 +7158,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 93.98 130.556 0)
+			(at 109.22 130.556 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5722,7 +7167,7 @@
 			)
 		)
 		(property "Datasheet" "https://cdn-reichelt.de/documents/datenblatt/C160/GM51_12V_DB_EN.pdf"
-			(at 93.98 130.556 0)
+			(at 109.22 130.556 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5731,7 +7176,7 @@
 			)
 		)
 		(property "Description" "DC Motor"
-			(at 93.98 128.27 0)
+			(at 109.22 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5740,7 +7185,43 @@
 			)
 		)
 		(property "Mouser Part Number" ""
-			(at 93.98 128.27 0)
+			(at 109.22 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 109.22 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 109.22 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 109.22 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 109.22 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5831,7 +7312,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 40.64 128.27 0)
+		(at 68.58 129.54 0)
 		(unit 1)
 		(exclude_from_sim yes)
 		(in_bom no)
@@ -5840,7 +7321,7 @@
 		(fields_autoplaced yes)
 		(uuid "c66e3507-869f-4d08-9299-0cce00680cf7")
 		(property "Reference" "H1"
-			(at 43.18 126.9999 0)
+			(at 71.12 128.2699 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5849,7 +7330,7 @@
 			)
 		)
 		(property "Value" "MountingHole"
-			(at 43.18 129.5399 0)
+			(at 71.12 130.8099 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5858,7 +7339,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 40.64 128.27 0)
+			(at 68.58 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5867,7 +7348,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/971100244.pdf"
-			(at 40.64 128.27 0)
+			(at 68.58 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5876,7 +7357,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 40.64 128.27 0)
+			(at 68.58 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5885,7 +7366,7 @@
 			)
 		)
 		(property "MPN" "971100244"
-			(at 40.64 128.27 0)
+			(at 68.58 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5894,7 +7375,43 @@
 			)
 		)
 		(property "Mouser Part Number" ""
-			(at 40.64 128.27 0)
+			(at 68.58 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 68.58 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 68.58 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 68.58 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 68.58 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5906,6 +7423,129 @@
 			(project "laser-power-control"
 				(path "/83c148fc-b435-4e8f-a2be-5fa4970cdd02"
 					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 151.13 92.71 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d769ef56-28c4-49d5-89d4-5a768c654907")
+		(property "Reference" "R8"
+			(at 149.352 96.774 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10"
+			(at 152.146 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 151.13 94.488 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.de/datasheet/2/385/SEI_RNCE-3567365.pdf"
+			(at 151.13 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 151.13 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RNCE0603BTE10R0"
+			(at 151.13 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Part Number" ""
+			(at 151.13 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 151.13 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 151.13 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 151.13 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 151.13 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "18c66390-3aa5-46b1-a13e-8ad9c3acfd73")
+		)
+		(pin "1"
+			(uuid "82309cb4-95ad-4dd7-bbd3-00a54bec9ba0")
+		)
+		(instances
+			(project "laser-power-control"
+				(path "/83c148fc-b435-4e8f-a2be-5fa4970cdd02"
+					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -5975,6 +7615,42 @@
 			)
 		)
 		(property "Mouser Part Number" ""
+			(at 91.44 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 91.44 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 91.44 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 91.44 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
 			(at 91.44 33.02 0)
 			(effects
 				(font
@@ -6063,6 +7739,42 @@
 			)
 		)
 		(property "Mouser Part Number" ""
+			(at 125.73 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 125.73 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 125.73 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 125.73 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
 			(at 125.73 25.4 0)
 			(effects
 				(font
@@ -6291,6 +8003,42 @@
 				(hide yes)
 			)
 		)
+		(property "Height" ""
+			(at 115.57 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 115.57 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 115.57 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 115.57 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "16a3c97a-9a2b-4629-93b3-b425bbfd9498")
 		)
@@ -6379,6 +8127,42 @@
 				(hide yes)
 			)
 		)
+		(property "Height" ""
+			(at 77.47 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 77.47 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 77.47 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 77.47 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "db86e827-63c8-47f0-83b9-29d9a93f6391")
 		)
@@ -6389,6 +8173,72 @@
 			(project "laser-power-control"
 				(path "/83c148fc-b435-4e8f-a2be-5fa4970cdd02"
 					(reference "C6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 85.09 97.79 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f7c910d5-fbcf-4700-9d72-cab269fcc9b7")
+		(property "Reference" "#PWR07"
+			(at 85.09 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 85.09 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 85.09 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 85.09 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 85.09 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "afbe3a5e-85ec-44ac-b1f5-b069d1ec4dfa")
+		)
+		(instances
+			(project "laser-power-control"
+				(path "/83c148fc-b435-4e8f-a2be-5fa4970cdd02"
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)
@@ -6459,6 +8309,42 @@
 			)
 		)
 		(property "Mouser Part Number" ""
+			(at 179.07 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" ""
+			(at 179.07 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 179.07 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 179.07 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" ""
 			(at 179.07 125.73 0)
 			(effects
 				(font
