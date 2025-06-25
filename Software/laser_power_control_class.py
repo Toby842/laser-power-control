@@ -175,7 +175,7 @@ class LaserPowerController:
         pulse_duration_ms = int(pulse_duration_ms)
         payload = value.to_bytes(2, byteorder="little", signed = True) + pulse_duration_ms.to_bytes(2, byteorder="little", signed = True)
         packet = self.build_packet(self.CMD_SET_VALUE, payload)
-        print(f"[Python] Sende:", [hex(b) for b in packet])
+        #print(f"[Python] Sende:", [hex(b) for b in packet])
         ser_controller.write(packet)
 
 
@@ -201,53 +201,88 @@ class LaserPowerController:
 
 
 
-    def reach_power_setpoint(self, ser, ser_power, setpoint_watt, tolerance, wavelength_nm=1550, max_steps=100, pulse_duty=500, min_pulse_time = 0.01, max_pulse_time = 0.1, max_error = None):
+    def reach_power_setpoint(
+        self, ser, ser_power, setpoint_watt, tolerance, wavelength_nm=1550,
+        max_steps=350, pulse_duty=500, min_pulse_time=0.01, max_pulse_time=0.25, max_error=None
+    ):
         """
-        Dreht den Motor in kurzen Pulsen mit festem Duty Cycle, bis die gemessene Leistung nahe genug am Sollwert ist.
-        ser: Serial-Verbindung zum Controller
-        ser_power: Adresse/Verbindung zum Powermeter
-        setpoint_watt: gewünschte Leistung in Watt
-        wavelength_nm: Wellenlänge für die Messung
-        tolerance: akzeptierte Abweichung in Watt
-        max_steps: maximale Anzahl an Pulsen
-        pulse_duty: Duty Cycle für den Puls (-1000 bis 1000)
-        pulse_time: Pulsdauer in Sekunden
+        Dreht den Motor in Pulsen mit festem Duty Cycle, wobei die Pulsdauer dynamisch an den Fehler angepasst wird.
+        Zuerst wird automatisch die Richtung bestimmt, danach wird bei jedem Schritt geprüft, ob ggf. zurückgedreht werden muss.
+        Wenn der Abstand zum Setpoint größer wird, wird die Richtung gewechselt.
         """
-
         if (setpoint_watt < 10**(-8) or setpoint_watt > 0.003):
             raise Exception("Invalid Setpoint error: Setpoint needs to be in range (10nW, 3mW).")
-        if (ser == None or ser_power == None):
+        if (ser is None or ser_power is None):
             raise Exception("Connection error: Control Unit or Power meter are not connected.")
-        
-        # Setze max_error, falls nicht angegeben
+
         if max_error is None:
             max_error = max(abs(setpoint_watt), 10 * tolerance)
-        
+
         self.pmc.connect(ser_power)
+        richtung = 1
+
+        # 1. Automatische Richtungsfindung
+        current_power = self.pmc.get_power(wavelength_nm=wavelength_nm)
+        print(f"[AutoDir] Startleistung: {current_power:.10e} W, Soll: {setpoint_watt:.10e} W")
+        direction_identified = False
+        # Teste Richtung
+        while direction_identified == False:
+            self.send_control(ser, pulse_duty, 100)
+            time.sleep(0.1)
+            power = self.pmc.get_power()
+            if (abs(power - current_power) > 0.0000001):
+                direction_identified = True
+                print("Direction identified")
+                error_original = abs(setpoint_watt - current_power)
+                error_rotated = abs(setpoint_watt - power)
+                if (error_original < error_rotated):
+                    richtung = -1
+                else:
+                    richtung = 1
+
+        last_error = None
+
         for i in range(max_steps):
             current_power = self.pmc.get_power(wavelength_nm=wavelength_nm)
-            print(f"[{i}] Gemessene Leistung: {current_power:.10f} W, Soll: {setpoint_watt:.10f} W")
+            # In case the laser power is below the limit:
+            if current_power < 0.0:
+                self.pmc.close()
+                raise Exception("Laser Power is below zero. Please check by hand.")
+            
             error = setpoint_watt - current_power
+            abs_error = abs(error)
+            print(f"[{i}] Gemessene Leistung: {current_power:.10e} W, Soll: {setpoint_watt:.10e} W, Fehler: {abs_error:.10e}")
 
-            if abs(error) <= tolerance:
+            if abs_error <= tolerance:
                 print("Setpoint erreicht.")
                 self.pmc.close()
-                #self.send_control(ser, 0)  # Motor stoppen
+                self.send_control(ser, 0, 0)
                 return True
-            
-            # Pulsdauer dynamisch anpassen (linear zwischen min_pulse_time und max_pulse_time)
-            error_ratio = min(abs(error) / max_error, 1.0)
-            pulse_time = min_pulse_time + (max_pulse_time - min_pulse_time) * error_ratio
 
-            # Richtung bestimmen: Negativ erhöht Power, Positiv verringert Power
-            control = -pulse_duty if error > 0 else pulse_duty
-            self.send_control(ser, control, pulse_time * 1000)
-            time.sleep(0.15)  # kurze Pause für Motor und Messung
+            error_ratio = min(abs_error / max_error, 1.0)
+
+            # Linear Pulse Time:
+            #pulse_time = min_pulse_time + (max_pulse_time - min_pulse_time) * error_ratio
+
+            # Exponential Pulse Time:
+            gamma = 0.5
+            pulse_time = min_pulse_time + (max_pulse_time - min_pulse_time) * (error_ratio ** gamma)
+
+
+            # Richtungswechsel, falls Fehler größer wird und der Fehlerunterschied um mehr als 0.00000001 zunimmt
+            if last_error is not None and (last_error < abs_error) and abs(last_error - abs_error) > 0.00000002:                
+                richtung *= -1
+                print(f"[{i}] Fehler wurde größer, Richtung gewechselt! Neue Richtung: {richtung}")
+
+            control = richtung * pulse_duty
+            self.send_control(ser, control, int(pulse_time * 1000))
+            time.sleep(0.15)
+            last_error = abs_error
 
         print("Setpoint nicht erreicht.")
         self.send_control(ser, 0, 0)
         self.pmc.close()
-        return False
+        return
     
 
 

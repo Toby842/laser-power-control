@@ -53,7 +53,13 @@ void loop() {
 
 
   // Mindestens Start+CMD+LEN+CRC = 4 Bytes
-  if (Serial.available() < 4) return;
+  // Ansonsten: Falls Bytes in Serial liegen, alle auslesen. 
+  if (Serial.available() < 4) {
+    while (Serial.available()) {
+      Serial.read();
+    }
+    return;
+  }
 
   // 1) Sync-Byte suchen
   if (Serial.peek() != 0xAA) {
@@ -124,5 +130,11 @@ void loop() {
     Serial.write(resp, 2);
     Serial.write(resp_crc);
   }
-  // sonst: unbekannter Befehl → ignorieren
+
+  // sonst: unbekannter Befehl - alle bytes auslesen und zurücksetzen
+  else {
+    while (Serial.available()) {
+      Serial.read();
+    }
+  }
 }
