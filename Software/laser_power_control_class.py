@@ -9,10 +9,10 @@ class LaserPowerController:
     """
     Class to set and control the intensity of a laser using a power meter and a Motor.
     """
-    SYNC_BYTE        = 0xAA
-    CMD_IDENTIFY     = 0x10
-    CMD_SET_VALUE    = 0x20
-    CMD_READ_CURRENT = 0x30 
+    SYNC_BYTE         = 0xAA
+    CMD_IDENTIFY      = 0x10
+    CMD_SET_VALUE     = 0x20
+    CMD_CURRENT_ALARM = 0x30 
 
     def __init__(self):
         self.pmc = PowerMeter()
@@ -202,14 +202,17 @@ class LaserPowerController:
 
 
     def reach_power_setpoint(
-        self, ser, ser_power, setpoint_watt, tolerance, wavelength_nm=1550,
-        max_steps=350, pulse_duty=500, min_pulse_time=0.01, max_pulse_time=0.25, max_error=None
+        self, ser, ser_power, setpoint_watt, tolerance_percentage, wavelength_nm=1550,
+        max_steps=1000, pulse_duty=500, min_pulse_time=0.01, max_pulse_time=0.25, max_error=None
     ):
         """
         Dreht den Motor in Pulsen mit festem Duty Cycle, wobei die Pulsdauer dynamisch an den Fehler angepasst wird.
         Zuerst wird automatisch die Richtung bestimmt, danach wird bei jedem Schritt geprüft, ob ggf. zurückgedreht werden muss.
         Wenn der Abstand zum Setpoint größer wird, wird die Richtung gewechselt.
         """
+        # Tolerance: 
+        tolerance = setpoint_watt * tolerance_percentage
+
         if (setpoint_watt < 10**(-8) or setpoint_watt > 0.003):
             raise Exception("Invalid Setpoint error: Setpoint needs to be in range (10nW, 3mW).")
         if (ser is None or ser_power is None):
@@ -251,7 +254,6 @@ class LaserPowerController:
             
             error = setpoint_watt - current_power
             abs_error = abs(error)
-            print(f"[{i}] Gemessene Leistung: {current_power:.10e} W, Soll: {setpoint_watt:.10e} W, Fehler: {abs_error:.10e}")
 
             if abs_error <= tolerance:
                 print("Setpoint erreicht.")
@@ -261,22 +263,55 @@ class LaserPowerController:
 
             error_ratio = min(abs_error / max_error, 1.0)
 
-            # Linear Pulse Time:
-            #pulse_time = min_pulse_time + (max_pulse_time - min_pulse_time) * error_ratio
-
             # Exponential Pulse Time:
-            gamma = 0.5
+            match error_ratio:
+                case x if 0.9 < x <= 1.0:
+                    gamma = 0.9
+                case x if 0.6 < x <= 0.9:
+                    gamma = 1.0
+                case x if 0.4 < x <= 0.6:
+                    gamma = 1.1
+                case x if x <= 0.4:
+                    gamma = 1.2
+
+            print(f"[{i}] Gemessene Leistung: {current_power:.10e} W, Soll: {setpoint_watt:.10e} W, Fehler: {abs_error:.10e}, Gamma: {gamma}")
+            
             pulse_time = min_pulse_time + (max_pulse_time - min_pulse_time) * (error_ratio ** gamma)
 
 
             # Richtungswechsel, falls Fehler größer wird und der Fehlerunterschied um mehr als 0.00000001 zunimmt
-            if last_error is not None and (last_error < abs_error) and abs(last_error - abs_error) > 0.00000002:                
+            if last_error is not None and (last_error < abs_error) and abs(last_error - abs_error) > 0.0000005:                
                 richtung *= -1
                 print(f"[{i}] Fehler wurde größer, Richtung gewechselt! Neue Richtung: {richtung}")
 
             control = richtung * pulse_duty
             self.send_control(ser, control, int(pulse_time * 1000))
-            time.sleep(0.15)
+            time.sleep(0.25)
+
+            """
+            pkt = self.build_packet(self.CMD_CURRENT_ALARM)
+            ser.write(pkt)
+
+            resp = self.read_packet(ser, timeout=1.0)
+            if resp is None:
+                print("Kein gültiges Paket (Timeout oder CRC-Fehler)")
+                continue
+            else:
+                cmd, payload = resp
+                if cmd == self.CMD_CURRENT_ALARM:
+                    # Variante A: rohes Byte-Array anzeigen
+                    print("RAW Payload:", payload)
+
+                    # Variante B: falls das Payload zwei IEEE-754-Floats Little-Endian enthält:
+                    if len(payload) == 8:
+                        i_fwd, i_rev = struct.unpack('<ff', payload)
+                        print(f"Forward current: {i_fwd:.2f} mA")
+                        print(f"Reverse current: {i_rev:.2f} mA")
+                    else:
+                        print(f"Unerwartete Payload-Länge: {len(payload)}")
+                else:
+                    print(f"Unbekannter CMD {cmd:#02x}, Payload:", payload)
+            """
             last_error = abs_error
 
         print("Setpoint nicht erreicht.")

@@ -37,7 +37,7 @@ volatile float letzterMittelwert = 0.0;
 
 static uint16_t wrapCount = 0;
 void IntHandler() {
-  uint slice = pwm_gpio_to_slice_num(pinA0);
+  uint slice = pwm_gpio_to_slice_num(pinA1);
   pwm_clear_irq(slice);
   if (++wrapCount >= 125) {
     wrapCount = 0;
@@ -48,8 +48,8 @@ void IntHandler() {
 // Stoppe Motor
 void stopMotor() {
   Serial.println("Stopping the motor right now.");
-  uint slice = pwm_gpio_to_slice_num(pinA0);
-  uint ch_u = pwm_gpio_to_channel(pinA0);
+  uint slice = pwm_gpio_to_slice_num(pinA1);
+  uint ch_u = pwm_gpio_to_channel(pinA1);
   pwm_chan ch  = static_cast<pwm_chan>(ch_u);
   // komplett ausschalten
   pwm_set_chan_level(slice, ch, 0);
@@ -59,10 +59,10 @@ void stopMotor() {
 
 // Starte Motor mit vorherigem Duty
 void startMotor() {
-  uint slice = pwm_gpio_to_slice_num(pinA0);
-  uint ch_u = pwm_gpio_to_channel(pinA0);
+  uint slice = pwm_gpio_to_slice_num(pinA1);
+  uint ch_u = pwm_gpio_to_channel(pinA1);
   pwm_chan ch  = static_cast<pwm_chan>(ch_u);
-  pwm_set_chan_level(slice, PWM_CHAN_A, (uint16_t)(25000.0f * duty_cycle));
+  pwm_set_chan_level(slice, PWM_CHAN_B, (uint16_t)(25000.0f * duty_cycle));
 }
 
 // SETUP
@@ -84,9 +84,9 @@ void setup() {
   ina219.setBusRange(BRNG_16);
 
   // PWM-Pin auf PWM-Funktion umschalten
-  gpio_set_function(pinA0, GPIO_FUNC_PWM);
+  gpio_set_function(pinA1, GPIO_FUNC_PWM);
   // Slice-Nummer für den Pin ermitteln
-  uint slice = pwm_gpio_to_slice_num(pinA0);
+  uint slice = pwm_gpio_to_slice_num(pinA1);
   // Taktteiler setzen (1 bedeutet Systemtakt /1 = 125 MHz)
   // Standard-Config laden und anpassen
   pwm_config cfg = pwm_get_default_config();      // hol dir die Default-Einstellungen
@@ -97,7 +97,7 @@ void setup() {
 
   // Slice initialisieren und starten
   pwm_init(slice, &cfg, true);                    // Primer: Slice starten
-  pwm_set_chan_level(slice, PWM_CHAN_A, (uint16_t)duty_cycle_applied);     // DutyCycle
+  pwm_set_chan_level(slice, PWM_CHAN_B, (uint16_t)duty_cycle_applied);     // DutyCycle
 
   // Wrap-Interrupt einschalten
   pwm_set_irq_enabled(slice, true);
@@ -145,7 +145,7 @@ void loop() {
     switch (alarmState) {
       case NORMAL:
         Serial.println("STATUS: normal");
-        if (abs(letzterMittelwert) > currentThreshold) {
+        if (abs(letzterMittelwert) > currentThreshold || letzterMittelwert < -10) {
           stopMotor();
           alarmStartMs = millis();
           alarmState = ALARM;
