@@ -2,7 +2,6 @@ import serial
 import serial.tools.list_ports
 import time
 from powermeter_class import PowerMeter
-from pid_class import PID
 import matplotlib.dates as mdates
 import datetime
 
@@ -106,7 +105,7 @@ class LaserPowerController:
             if "usbmodem" in p.device.lower()
             or "usbmodem" in p.description.lower()
         ]
-        for port in ports:
+        for port in all_ports:
             try:
                 ser = serial.Serial(port.device, baudrate, timeout = timeout)
                 time.sleep(1)
@@ -165,7 +164,8 @@ class LaserPowerController:
         if (ser_powermeter == None):
             raise Exception("Connection Error: Power meter is not connected.")
         power = self.pmc.get_power(wavelength_nm=1550)
-        print(f"Gemessene Leistung: {power:.10f} W")        
+        print(f"Gemessene Leistung: {power:.10f} W")
+        return power     
 
 
 
@@ -223,7 +223,7 @@ class LaserPowerController:
         # data
         data = {
             'power' : [],
-            'time' : []
+            'time' : [],
         }
 
         if (setpoint_watt < 10**(-8) or setpoint_watt > 0.003):
@@ -276,7 +276,7 @@ class LaserPowerController:
             if abs_error <= tolerance:
                 print("Setpoint erreicht.")
                 self.send_control(ser, 0, 0)
-                return True
+                return data
 
             error_ratio = min(abs_error / max_error, 1.0)
 
@@ -297,7 +297,7 @@ class LaserPowerController:
 
 
             # Richtungswechsel, falls Fehler größer wird und der Fehlerunterschied um mehr als 0.00000001 zunimmt
-            if last_error is not None and (last_error < abs_error) and abs(last_error - abs_error) > 0.0000005:                
+            if last_error is not None and (last_error < abs_error) and abs(last_error - abs_error) > 0.0000003:                
                 richtung *= -1
                 print(f"[{i}] Fehler wurde größer, Richtung gewechselt! Neue Richtung: {richtung}")
 
