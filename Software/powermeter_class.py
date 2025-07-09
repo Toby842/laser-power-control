@@ -6,7 +6,7 @@ class PowerMeter:
     Class to control a power meter using the PyVISA library.
     """
 
-    def __init__(self, backend: str = '@py', timeout: int = 2000, 
+    def __init__(self, backend: str = '@ni', timeout: int = 2000, 
                  read_termination: str = '\n', write_termination: str = '\n',):
         """
         Initialize ResourceManager
@@ -15,7 +15,7 @@ class PowerMeter:
         :param read_term: read termination character
         :param write_term: write termination character
         """
-        self.rm = pyvisa.ResourceManager(backend)
+        self.rm = pyvisa.ResourceManager()
         self.timeout = timeout
         self.read_termination = read_termination
         self.write_termination = write_termination
@@ -36,12 +36,16 @@ class PowerMeter:
         Filter VISA addresses for USB0 devices. With this approach, the operating time
         of the function should be drastically reduced, since not all ports need to be opened.
         """
+        unfiltered_list = self.list_interfaces()
         filtered_list = []
-        for obj in self.list_interfaces():
+
+        for obj in unfiltered_list:
             if "USB0" in obj:
                 filtered_list.append(obj)
 
-        for addr in filtered_list:
+        print(self.list_interfaces())
+
+        for addr in unfiltered_list:
             try:
                 inst = self.rm.open_resource(
                     addr,
@@ -90,7 +94,8 @@ class PowerMeter:
         time.sleep(0.05)
         #self.inst.write('MEAS:POW?')
         self.inst.write('READ?')
-        return float(self.inst.read())
+        readout = float(self.inst.read())
+        return readout
 
 
     def close(self):

@@ -1,9 +1,10 @@
 import serial
 import serial.tools.list_ports
 import time
-import struct
 from powermeter_class import PowerMeter
 from pid_class import PID
+import matplotlib.dates as mdates
+import datetime
 
 class LaserPowerController: 
     """
@@ -146,6 +147,15 @@ class LaserPowerController:
         
 
 
+    """
+    The connection process should only happen once at the beginning. After use, the connection
+    should be closed again. Connecting multiple times over a certain time period might cause
+    the VISA System to crash. 
+    """
+    def connect_powermeter(self, ser_powermeter):
+        self.pmc.connect(ser_powermeter)
+
+
 
 
     """
@@ -154,11 +164,8 @@ class LaserPowerController:
     def readout_powermeter(self, ser_powermeter):
         if (ser_powermeter == None):
             raise Exception("Connection Error: Power meter is not connected.")
-        self.pmc.connect(ser_powermeter)
         power = self.pmc.get_power(wavelength_nm=1550)
-        print(f"Gemessene Leistung: {power:.10f} W")
-        self.pmc.close()
-        
+        print(f"Gemessene Leistung: {power:.10f} W")        
 
 
 
@@ -213,6 +220,12 @@ class LaserPowerController:
         # Tolerance: 
         tolerance = setpoint_watt * tolerance_percentage
 
+        # data
+        data = {
+            'power' : [],
+            'time' : []
+        }
+
         if (setpoint_watt < 10**(-8) or setpoint_watt > 0.003):
             raise Exception("Invalid Setpoint error: Setpoint needs to be in range (10nW, 3mW).")
         if (ser is None or ser_power is None):
@@ -221,21 +234,25 @@ class LaserPowerController:
         if max_error is None:
             max_error = max(abs(setpoint_watt), 10 * tolerance)
 
-        self.pmc.connect(ser_power)
         richtung = 1
 
         # 1. Automatische Richtungsfindung
         current_power = self.pmc.get_power(wavelength_nm=wavelength_nm)
-        print(f"[AutoDir] Startleistung: {current_power:.10e} W, Soll: {setpoint_watt:.10e} W")
+        data['power'].append(current_power)
+        data['time'].append(datetime.datetime.now())
+
+        #print(f"[AutoDir] Startleistung: {current_power:.10e} W, Soll: {setpoint_watt:.10e} W")
         direction_identified = False
         # Teste Richtung
         while direction_identified == False:
             self.send_control(ser, pulse_duty, 100)
             time.sleep(0.1)
             power = self.pmc.get_power()
+            data['power'].append(power)
+            data['time'].append(datetime.datetime.now())
             if (abs(power - current_power) > 0.0000001):
                 direction_identified = True
-                print("Direction identified")
+                #print("Direction identified")
                 error_original = abs(setpoint_watt - current_power)
                 error_rotated = abs(setpoint_watt - power)
                 if (error_original < error_rotated):
@@ -247,9 +264,10 @@ class LaserPowerController:
 
         for i in range(max_steps):
             current_power = self.pmc.get_power(wavelength_nm=wavelength_nm)
+            data['power'].append(current_power)
+            data['time'].append(datetime.datetime.now())
             # In case the laser power is below the limit:
             if current_power < 0.0:
-                self.pmc.close()
                 raise Exception("Laser Power is below zero. Please check by hand.")
             
             error = setpoint_watt - current_power
@@ -257,7 +275,6 @@ class LaserPowerController:
 
             if abs_error <= tolerance:
                 print("Setpoint erreicht.")
-                self.pmc.close()
                 self.send_control(ser, 0, 0)
                 return True
 
@@ -288,36 +305,11 @@ class LaserPowerController:
             self.send_control(ser, control, int(pulse_time * 1000))
             time.sleep(0.25)
 
-            """
-            pkt = self.build_packet(self.CMD_CURRENT_ALARM)
-            ser.write(pkt)
-
-            resp = self.read_packet(ser, timeout=1.0)
-            if resp is None:
-                print("Kein gültiges Paket (Timeout oder CRC-Fehler)")
-                continue
-            else:
-                cmd, payload = resp
-                if cmd == self.CMD_CURRENT_ALARM:
-                    # Variante A: rohes Byte-Array anzeigen
-                    print("RAW Payload:", payload)
-
-                    # Variante B: falls das Payload zwei IEEE-754-Floats Little-Endian enthält:
-                    if len(payload) == 8:
-                        i_fwd, i_rev = struct.unpack('<ff', payload)
-                        print(f"Forward current: {i_fwd:.2f} mA")
-                        print(f"Reverse current: {i_rev:.2f} mA")
-                    else:
-                        print(f"Unerwartete Payload-Länge: {len(payload)}")
-                else:
-                    print(f"Unbekannter CMD {cmd:#02x}, Payload:", payload)
-            """
             last_error = abs_error
 
         print("Setpoint nicht erreicht.")
         self.send_control(ser, 0, 0)
-        self.pmc.close()
-        return
+        return data
     
 
 
